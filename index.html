@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schéma d’infrastructure réseau</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Infrastructure réseau de la société Ecotech</h1>
+      <p>Schéma d'infrastructure physique</p>
+    </header>
+
+    <main class="diagram-panel">
+      <section class="diagram-info">
+        <strong>Vue générale</strong>
+        <span>Cliquez sur un nœud pour afficher les détails de la machine.</span>
+      </section>
+
+      <section class="diagram-wrapper">
+        <svg id="edgeLayer" class="diagram-svg" viewBox="0 0 1800 1400" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="nodeLayer" class="node-layer"></div>
+      </section>
+    </main>
+
+    <div id="machinePopup" class="popup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <div class="popup-card">
+        <button id="closePopup" class="popup-close" type="button" aria-label="Fermer la fiche">×</button>
+        <div class="popup-content">
+          <h2 id="popupTitle"></h2>
+          <dl>
+            <div>
+              <dt>Proxmox ID</dt>
+              <dd id="popupId"></dd>
+            </div>
+            <div>
+              <dt>Nom Proxmox</dt>
+              <dd id="popupProxmoxName"></dd>
+            </div>
+            <div>
+              <dt>Nom machine</dt>
+              <dd id="popupMachineName"></dd>
+            </div>
+            <div>
+              <dt>Type Proxmox</dt>
+              <dd id="popupProxmoxType"></dd>
+            </div>
+            <div>
+              <dt>Système d’exploitation</dt>
+              <dd id="popupOs"></dd>
+            </div>
+            <div>
+              <dt>Fonction principale</dt>
+              <dd id="popupMainFunction"></dd>
+            </div>
+            <div>
+              <dt>Réseaux</dt>
+              <dd id="popupNetwork"></dd>
+            </div>
+            <div>
+              <dt>IP / CIDR</dt>
+              <dd id="popupIpCidr"></dd>
+            </div>
+            <div>
+              <dt>Disques</dt>
+              <dd id="popupDiskList"></dd>
+            </div>
+            <div>
+              <dt>RAM totale</dt>
+              <dd id="popupRamTotal"></dd>
+            </div>
+            <div>
+              <dt>RAM utilisée</dt>
+              <dd id="popupRamUsed"></dd>
+            </div>
+            <div>
+              <dt>Statut</dt>
+              <dd id="popupStatus"></dd>
+            </div>
+            <div>
+              <dt>Description</dt>
+              <dd id="popupDescription"></dd>
+            </div>
+          </dl>
+          <div id="popupImages" class="popup-images"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="imageFullscreenOverlay" class="image-fullscreen hidden">
+      <button id="closeImageFullscreen" class="image-fullscreen-close" type="button" aria-label="Fermer l’image">×</button>
+      <img id="fullscreenImage" src="" alt="" />
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
